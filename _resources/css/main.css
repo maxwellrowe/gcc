@@ -594,7 +594,7 @@ Header
 PRIMARY NAV
 **********************/
 #primary-menu {
-  z-index: 20;
+  z-index: 101;
   top: auto;
   bottom: 0;
 }
