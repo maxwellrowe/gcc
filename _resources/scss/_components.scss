@@ -1141,10 +1141,14 @@ table {
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			gap: 0.85rem;
+			gap: 0.5rem;
 			
 			span {
 				transition: all .2s ease-in-out;
+
+				&.fa-sharp {
+					transform: rotate(180deg);
+				}
 
 				&.btn-global-alert-expand-text {
 					visibility: visible;
@@ -1156,7 +1160,7 @@ table {
 
 			&[aria-expanded="true"] {
 				span.fa-sharp {
-					transform: rotate(180deg);
+					transform: rotate(0deg);
 				}
 				span.btn-global-alert-expand-text {
 					visibility: hidden;
