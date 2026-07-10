@@ -3313,6 +3313,37 @@ table.directory-datatable tr td ul li.directory-list-department:before {
   position: relative;
   z-index: 99;
 }
+.component-ou-alerts.global-alert {
+  min-height: 2rem;
+}
+.component-ou-alerts.global-alert .btn.btn-global-alert-collapse {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 2rem;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+.component-ou-alerts.global-alert .btn.btn-global-alert-collapse span {
+  transition: all 0.2s ease-in-out;
+}
+.component-ou-alerts.global-alert .btn.btn-global-alert-collapse span.btn-global-alert-expand-text {
+  visibility: visible;
+  opacity: 1;
+  max-width: 200px;
+  font-size: 0.85rem;
+}
+.component-ou-alerts.global-alert .btn.btn-global-alert-collapse[aria-expanded=true] span.fa-sharp {
+  transform: rotate(180deg);
+}
+.component-ou-alerts.global-alert .btn.btn-global-alert-collapse[aria-expanded=true] span.btn-global-alert-expand-text {
+  visibility: hidden;
+  opacity: 0;
+  max-width: 0;
+}
 
 .component-photo-gallery .isotope-grid {
   display: flex;

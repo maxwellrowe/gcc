@@ -1128,6 +1128,45 @@ table {
 .component-ou-alerts {
 	position: relative;
 	z-index: 99;	
+
+	&.global-alert {
+		min-height: 2rem;
+
+		.btn.btn-global-alert-collapse {
+			position: absolute;
+			top: 0;
+			right: 0;
+			height: 2rem;
+			padding: 0 1rem;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.85rem;
+			
+			span {
+				transition: all .2s ease-in-out;
+
+				&.btn-global-alert-expand-text {
+					visibility: visible;
+					opacity: 1;
+					max-width: 200px;
+					font-size: 0.85rem;
+				}
+			}
+
+			&[aria-expanded="true"] {
+				span.fa-sharp {
+					transform: rotate(180deg);
+				}
+				span.btn-global-alert-expand-text {
+					visibility: hidden;
+					opacity: 0;
+					max-width: 0;
+				}
+			}
+		}
+	}
+	
 }
 
 // Photo Gallery
