@@ -112,8 +112,23 @@ $(document).ready(function () {
 				.appendTo('.dataTables_filters')
 				.on('change', function () {
 					const val = $(this).val();
-					// regex = true, smart = false
-					column.search(val ? val : '', true, false).draw();
+
+					if (!val) {
+						column.search('').draw();
+						return;
+					}
+
+					// Match an individual filter item exactly, rather than searching for
+					// the selected text anywhere in the cell.
+					const itemSelector = columnIndex === 3 ? 'span.location' : 'li';
+					column.search(function (searchString, rowData, rowIndex) {
+						return $(api.cell(rowIndex, columnIndex).node())
+							.find(itemSelector)
+							.filter(function () {
+								return $(this).text().trim() === val;
+							})
+							.length > 0;
+					}).draw();
 				});
 		
 				// ---- Column-specific logic ----
