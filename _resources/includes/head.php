@@ -1,6 +1,6 @@
 <?php 
 	// functions used for Components and Snippets
-	require_once('../App_Code/includes/functions/template-functions.php');
+	require_once(__DIR__ . '/../../App_Code/includes/functions/template-functions.php');
 ?>
 
 <?php function head(
