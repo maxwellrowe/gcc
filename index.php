@@ -22,7 +22,7 @@
 		
 		<main id="main-content">
 			<h1>Hello World!</h1>
-			<a href="#" class="btn btn-primary">Go Somewhere</a>
+			<a href="https://mackeystaging.com/gcc/App_Code/index.php" class="btn btn-primary">Go to GCC</a>
 		</main>
 		
 		<?php include('_resources/includes/footer.php'); ?>
