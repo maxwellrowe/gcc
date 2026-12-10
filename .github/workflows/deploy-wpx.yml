@@ -1,0 +1,42 @@
+name: Deploy to WPX via SFTP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview transfers without changing remote files
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wpx-gcc-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install lftp
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes lftp
+
+      - name: Deploy site files
+        env:
+          WPX_SFTP_HOST: ${{ secrets.WPX_SFTP_HOST || vars.WPX_SFTP_HOST }}
+          WPX_SFTP_PORT: ${{ secrets.WPX_SFTP_PORT || vars.WPX_SFTP_PORT || '2222' }}
+          WPX_SFTP_USERNAME: ${{ secrets.WPX_SFTP_USERNAME || vars.WPX_SFTP_USERNAME }}
+          WPX_SFTP_PASSWORD: ${{ secrets.WPX_SFTP_PASSWORD || vars.WPX_SFTP_PASSWORD }}
+          # This account is restricted to gcc; '.' is its starting directory.
+          WPX_REMOTE_DIR: ${{ secrets.WPX_REMOTE_DIR || vars.WPX_REMOTE_DIR || '.' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+        run: python3 .github/scripts/deploy-wpx.py
